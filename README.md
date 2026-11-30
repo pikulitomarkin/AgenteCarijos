@@ -7,7 +7,6 @@ Worker Node.js para envio automático de notificações WhatsApp e processamento
 - Node.js + Express
 - node-cron (agendamento de jobs)
 - Evolution API (envio WhatsApp)
-- DeepSeek AI (classificação de intenções)
 - Supabase (banco de dados)
 
 ## Instalação
@@ -22,7 +21,6 @@ npm install
 1. Copiar `.env.example` para `.env`
 2. Preencher as variáveis de ambiente:
    - `EVOLUTION_API_URL`, `EVOLUTION_API_KEY`, `EVOLUTION_INSTANCE`
-   - `DEEPSEEK_API_KEY`
    - `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`
 3. Executar `CREATE_WHATSAPP_NOTIFICATIONS_TABLE.sql` no Supabase SQL Editor
 
@@ -80,7 +78,6 @@ whatsapp-worker/
 │   └── rescheduleFlow.js
 └── services/                   # Integrações externas
     ├── evolutionApi.js
-    ├── deepseek.js
     └── supabase.js
 ```
 

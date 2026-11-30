@@ -1,5 +1,5 @@
 import { supabase } from '../services/supabase.js';
-import { sendText } from '../services/evolutionApi.js';
+import { reply } from '../services/whatsappApi.js';
 
 /**
  * Formata data para dd/MM/yyyy
@@ -10,9 +10,10 @@ function formatDate(dateStr) {
 }
 
 /**
- * Confirma o agendamento e notifica o paciente
+ * Confirma o agendamento e notifica o paciente.
+ * replyMode espelha o canal do paciente ('text' ou 'audio').
  */
-export async function confirmAppointment(appointment, notification) {
+export async function confirmAppointment(appointment, notification, replyMode = 'text') {
   try {
     console.log(`[confirm] Confirmando appointment ${appointment.id}`);
 
@@ -40,17 +41,19 @@ export async function confirmAppointment(appointment, notification) {
     const [hour, minute] = appointment.time.substring(0, 5).split(':');
 
     // Enviar confirmação ao paciente
-    await sendText(
+    await reply(
       notification.patient_phone,
-      `✅ Sua consulta foi confirmada com sucesso!\n\n🩺 ${appointment.doctor_name}\n📅 ${formattedDate} às ${hour}:${minute}\n\nAguardamos sua presença na Clínica Carijós.\n📍 Rua dos Carijós, 141 - 6º Andar, Centro - BH`
+      `✅ Sua consulta foi confirmada com sucesso!\n\n🩺 ${appointment.doctor_name}\n📅 ${formattedDate} às ${hour}:${minute}\n\nAguardamos sua presença na Clínica Carijós.\n📍 Rua dos Carijós, 141 - 6º Andar, Centro - BH`,
+      replyMode
     );
 
     console.log(`[confirm] ${appointment.patient_name} confirmou`);
   } catch (error) {
     console.error('[confirm] Erro:', error);
-    await sendText(
+    await reply(
       notification.patient_phone,
-      'Desculpe, ocorreu um erro ao confirmar sua consulta. Por favor, entre em contato com a clínica.'
+      'Desculpe, ocorreu um erro ao confirmar sua consulta. Por favor, entre em contato com a clínica.',
+      replyMode
     );
   }
 }

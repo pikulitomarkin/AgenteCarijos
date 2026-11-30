@@ -1,17 +1,14 @@
 import cron from 'node-cron';
 import { supabase } from '../services/supabase.js';
-import { sendButtons } from '../services/evolutionApi.js';
+import { sendTemplate } from '../services/whatsappApi.js';
 
+import { toWaPhone } from '../services/phone.js';
 /**
  * Normaliza telefone: remove não numéricos, adiciona 55 se necessário
  */
 function normalizePhone(phone) {
   if (!phone) return null;
-  const cleaned = phone.replace(/\D/g, '');
-  if (cleaned.length === 11 && !cleaned.startsWith('55')) {
-    return '55' + cleaned;
-  }
-  return cleaned;
+  return toWaPhone(phone) || null;
 }
 
 /**
@@ -93,12 +90,11 @@ export function initSend24hBeforeJob() {
           const formattedDate = formatDate(apt.date);
           const [hour, minute] = apt.time.substring(0, 5).split(':');
 
-          // Enviar mensagem com botões
-          await sendButtons(
+          // Enviar mensagem de template (obrigatório — mensagem iniciada pela clínica, fora da janela de 24h)
+          await sendTemplate(
             normalizedPhone,
-            'Confirmação de Consulta',
-            `Prezado(a) ${apt.patient_name},\n\nVocê possui uma consulta em 3 dias:\n\n🩺 Médico: ${apt.doctor_name}\n📅 Data: ${formattedDate}\n🕐 Horário: ${hour}:${minute}\n📍 Rua dos Carijós, 141 - 6º Andar, Centro - BH\n\nPor favor, confirme sua presença:`,
-            'Clínica Carijós — Especialidades Médicas'
+            'lembrete_24h',
+            [apt.patient_name, apt.doctor_name, formattedDate, `${hour}:${minute}`]
           );
 
           // Registrar notificação

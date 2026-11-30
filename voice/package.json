@@ -1,0 +1,16 @@
+{
+  "name": "voz-carijos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Atendimento de ligações do WhatsApp (Calling API) com o agente de voz da Clínica Carijós",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "opusscript": "^0.1.1",
+    "werift": "^0.28.0",
+    "ws": "^8.23.0"
+  }
+}

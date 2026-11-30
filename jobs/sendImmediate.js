@@ -1,16 +1,13 @@
 import { supabase } from '../services/supabase.js';
-import { sendButtons } from '../services/evolutionApi.js';
+import { sendTemplate } from '../services/whatsappApi.js';
 
+import { toWaPhone } from '../services/phone.js';
 /**
  * Normaliza telefone: remove não numéricos, adiciona 55 se necessário
  */
 function normalizePhone(phone) {
   if (!phone) return null;
-  const cleaned = phone.replace(/\D/g, '');
-  if (cleaned.length === 11 && !cleaned.startsWith('55')) {
-    return '55' + cleaned;
-  }
-  return cleaned;
+  return toWaPhone(phone) || null;
 }
 
 /**
@@ -78,12 +75,11 @@ export async function sendImmediateNotification(appointmentId) {
     const formattedDate = formatDate(appointment.date);
     const [hour, minute] = appointment.time.substring(0, 5).split(':');
 
-    // Enviar mensagem com botões
-    await sendButtons(
+    // Enviar mensagem de template (obrigatório — mensagem iniciada pela clínica, fora da janela de 24h)
+    await sendTemplate(
       normalizedPhone,
-      'Agendamento Confirmado',
-      `Prezado(a) ${appointment.patient_name},\n\nSeu agendamento foi realizado:\n\n🩺 Médico: ${appointment.doctor_name}\n📅 Data: ${formattedDate}\n🕐 Horário: ${hour}:${minute}\n📍 Rua dos Carijós, 141 - 6º Andar, Centro - BH\n\nConfirme sua presença:`,
-      'Clínica Carijós — Especialidades Médicas'
+      'confirmacao_agendamento',
+      [appointment.patient_name, appointment.doctor_name, formattedDate, `${hour}:${minute}`]
     );
 
     // Registrar notificação

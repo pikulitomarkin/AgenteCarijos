@@ -1,10 +1,11 @@
 import { supabase } from '../services/supabase.js';
-import { sendText } from '../services/evolutionApi.js';
+import { reply } from '../services/whatsappApi.js';
 
 /**
- * Cancela o agendamento e notifica o paciente
+ * Cancela o agendamento e notifica o paciente.
+ * replyMode espelha o canal do paciente ('text' ou 'audio').
  */
-export async function cancelAppointment(appointment, notification) {
+export async function cancelAppointment(appointment, notification, replyMode = 'text') {
   try {
     console.log(`[cancel] Cancelando appointment ${appointment.id}`);
 
@@ -27,17 +28,19 @@ export async function cancelAppointment(appointment, notification) {
       .eq('id', notification.id);
 
     // Enviar confirmação ao paciente
-    await sendText(
+    await reply(
       notification.patient_phone,
-      `❌ Sua consulta foi cancelada.\n\nQuando desejar remarcar, entre em contato:\n📞 (31) 3222-1000\n🌐 grupocarijos.com.br\n\nAgradecemos a comunicação. Clínica Carijós.`
+      `❌ Sua consulta foi cancelada.\n\nQuando desejar remarcar, entre em contato:\n📞 (31) 3222-1000\n🌐 grupocarijos.com.br\n\nAgradecemos a comunicação. Clínica Carijós.`,
+      replyMode
     );
 
     console.log(`[cancel] ${appointment.patient_name} cancelou`);
   } catch (error) {
     console.error('[cancel] Erro:', error);
-    await sendText(
+    await reply(
       notification.patient_phone,
-      'Desculpe, ocorreu um erro ao cancelar sua consulta. Por favor, entre em contato com a clínica.'
+      'Desculpe, ocorreu um erro ao cancelar sua consulta. Por favor, entre em contato com a clínica.',
+      replyMode
     );
   }
 }

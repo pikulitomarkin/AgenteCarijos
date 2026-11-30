@@ -1,0 +1,1250 @@
+{
+ "fonte": "Tabela de Exames e Preparo - Recepção (PDF, atualizada em novembro/2026)",
+ "endereco": "Rua Carijós, 141 – Centro (Praça Sete) – BH – MG – CEP 30.120-060",
+ "telefones": [
+  "(31) 3217-4500",
+  "(31) 3222-1000",
+  "(31) 3021-0536",
+  "(31) 3222-1807",
+  "(31) 3222-1234",
+  "(31) 98305-1871",
+  "(31) 9103-1000"
+ ],
+ "email": "grupocarijos@grupocarijos.com.br",
+ "site": "www.grupocarijos.com.br",
+ "atendimento": {
+  "Raio-X": {
+   "forma": "Sem agendamento – por ordem de chegada",
+   "horario": "Segunda a sexta, 7h às 17h",
+   "atencao": "Não realizamos Raio-X em crianças menores de 10 anos."
+  },
+  "Exames complementares": {
+   "forma": "Sem agendamento – por ordem de chegada",
+   "horario": "Segunda a sexta, 7h às 17h",
+   "horario_tabela_valores": "Segunda a sexta, 7h às 17h • Sábado, 7h às 12h",
+   "atencao": "Exames com preparo: confirmar o preparo antes de liberar o paciente.",
+   "exames": "Eletrocardiograma, Eletroencefalograma, Espirometria e Prova de função pulmonar"
+  }
+ },
+ "levar_no_dia": [
+  "Pedido médico (original ou digital legível)",
+  "Documento oficial com foto",
+  "Carteirinha do convênio e guia autorizada, quando houver",
+  "Exames anteriores da mesma região, se tiver"
+ ],
+ "orientacoes_chegada": [
+  "Chegar 15 minutos antes para o cadastro",
+  "Retirar objetos de metal da região do exame (brincos, colares, cintos, piercings)",
+  "Mulheres: informar se há gravidez ou suspeita, antes do Raio-X",
+  "Exames com preparo (código P): conferir se o preparo foi feito"
+ ],
+ "preparos": {
+  "P1": {
+   "titulo": "Raio-X com preparo intestinal",
+   "exames": "Abdome, bacia, quadril, sacroilíacas, coluna lombar, lombossacra, torácica, toracolombar e coluna total",
+   "orientacoes": [
+    "Na véspera: alimentação leve. Evitar leite e derivados, feijão, verduras cruas, frutas com casca, frituras e refrigerantes.",
+    "Na véspera: tomar antigases (simeticona), conforme bula ou orientação médica, para reduzir gases no intestino.",
+    "No dia: jejum de 6 horas antes do exame. Pode beber pequena quantidade de água.",
+    "Prisão de ventre: se não evacuou nos últimos dias, avisar o técnico."
+   ]
+  },
+  "P2": {
+   "titulo": "Eletroencefalograma digital",
+   "exames": "Eletroencefalograma digital",
+   "orientacoes": [
+    "Cabelo: lavado na véspera ou no dia com shampoo neutro e bem seco. Sem creme, óleo, gel, pomada ou laquê.",
+    "Penteado: vir sem tranças, apliques, megahair ou presilhas.",
+    "Alimentação: normal. NÃO vir em jejum.",
+    "Medicamentos: manter os de uso contínuo. Trazer a lista e exames anteriores (EEG, tomografia, ressonância)."
+   ]
+  },
+  "P3": {
+   "titulo": "Eletroencefalograma sono e vigília",
+   "exames": "Eletroencefalograma sono e vigília",
+   "orientacoes": [
+    "Tudo do P2 (cabelo limpo e seco, sem cremes, não vir em jejum, manter medicamentos).",
+    "Privação de sono: dormir no máximo 4 horas na noite anterior e não cochilar durante o dia.",
+    "No dia: evitar café, chá preto, chimarrão, refrigerante à base de cola e energéticos.",
+    "Acompanhante: recomendado vir acompanhado, pois o paciente pode sair com sono."
+   ]
+  },
+  "P4": {
+   "titulo": "Espirometria / Prova de função pulmonar",
+   "exames": "Espirometria simples ou com broncodilatador e Prova de função pulmonar",
+   "orientacoes": [
+    "Cigarro: não fumar nas 2 horas anteriores ao exame.",
+    "Bebidas: evitar café, chá, chocolate e refrigerante à base de cola nas 6 horas anteriores.",
+    "Alimentação: refeição leve. Evitar refeição pesada nas 2 horas anteriores e exercício físico antes do exame.",
+    "Bombinhas e broncodilatadores: suspender SOMENTE se o médico solicitante orientar. Trazer a lista de medicamentos.",
+    "Avisar a recepção: gripe ou infecção respiratória recente, ou cirurgia recente (olhos, tórax ou abdome) – pode ser necessário remarcar.",
+    "Roupa: confortável, que não aperte o tórax e o abdome."
+   ]
+  }
+ },
+ "sem_preparo": "Demais Raio-X (crânio, face, tórax, membros, coluna cervical etc.) e Eletrocardiograma não precisam de preparo. No ECG: não passar creme ou hidratante no tórax no dia e vir com roupa fácil de abrir.",
+ "regra_pedido_medico": "Se o pedido médico trouxer outra instrução de preparo, vale a orientação do médico solicitante.",
+ "observacoes": "Códigos no formato TUSS de 8 dígitos (null = sem código). Valor null = 'Consultar' na tabela: confirmar com a administração antes de passar ao paciente. Itens com 'ver ...' remetem a outro item.",
+ "itens": [
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010141",
+   "exame": "Adenoides lateral",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010125",
+   "exame": "Arcos zigomáticos, malar e estiloides AP oblíquas",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010133",
+   "exame": "Articulação temporomandibular bilateral (ver seios da face)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "seios da face"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010150",
+   "exame": "Cavum lateral Hirtz",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010168",
+   "exame": "Condutos auditivos internos",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010010",
+   "exame": "Crânio PA lateral",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010028",
+   "exame": "Crânio PA lateral Bretton",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010036",
+   "exame": "Crânio PA lateral oblíqua ou Bretton Hirtz",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010044",
+   "exame": "Mastoides / rochedos bilateral",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010109",
+   "exame": "Maxilar inferior PA oblíqua",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010060",
+   "exame": "Órbitas PA lateral oblíqua Hirtz",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010117",
+   "exame": "Ossos da face / ossos do nariz",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010079",
+   "exame": "Seios da face FN MN lateral (AF/SAF)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010087",
+   "exame": "Seios da face FN MN lateral Hirtz (SAF)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Crânio e Face",
+   "codigo_tuss": "32010095",
+   "exame": "Sela turca PA lateral Bretton",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Cóccix sacroilíacas AP perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020023",
+   "exame": "Coluna cervical AP + lateral T.O. oblíqua",
+   "preparo": null,
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna cervical AP + lateral T.O. oblíquas",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020015",
+   "exame": "Coluna cervical AP + lateral T.O. ou flexão",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna cervical AP perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna dorsal (ver coluna torácica)",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": "coluna torácica"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna dorsolombar (ver coluna lombossacra)",
+   "preparo": null,
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": "coluna lombossacra"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna lombar (ver coluna lombossacra)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "coluna lombossacra"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020015",
+   "exame": "Coluna lombar AP lateral T.O. flexão",
+   "preparo": "P1",
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020023",
+   "exame": "Coluna lombar AP lateral T.O. oblíqua",
+   "preparo": "P1",
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna lombar AP lateral T.O. oblíquas",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020066",
+   "exame": "Coluna lombossacra",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020074",
+   "exame": "Coluna lombossacra 5 incidências c/ oblíqua",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020074",
+   "exame": "Coluna lombossacra AP perfil",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020074",
+   "exame": "Coluna lombossacra com oblíquas e com seletivas (para L5/S1)",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020104",
+   "exame": "Coluna para escoliose: PA lateral",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna torácica / dorsal AP / perfil / oblíqua",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna torácica / dorsal AP / perfil / oblíquas",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna toracolombar (torácica + lombar)",
+   "preparo": "P1",
+   "valor_convenio": 120.0,
+   "valor_particular": 140.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna toracolombar (torácica + lombar)",
+   "preparo": "P1",
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna total (panorâmico da coluna)",
+   "preparo": "P1",
+   "valor_convenio": 175.0,
+   "valor_particular": 195.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Coluna vertebral (cervical + tórax + lombar)",
+   "preparo": "P1",
+   "valor_convenio": 180.0,
+   "valor_particular": 200.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020074",
+   "exame": "Foco L4 e L5 (RX coluna lombossacra)",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": null,
+   "exame": "Panorâmica da coluna",
+   "preparo": "P1",
+   "valor_convenio": 175.0,
+   "valor_particular": 195.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020015",
+   "exame": "Pescoço",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Coluna Vertebral",
+   "codigo_tuss": "32020090",
+   "exame": "Sacrococcígea",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32030037",
+   "exame": "Arcos costais/costelas",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": null,
+   "exame": "Arcos costais/costelas oblíquas",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32030029",
+   "exame": "Articulação esternoclavicular",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32050054",
+   "exame": "Campos pleuro-pulmonares (ver tórax)",
+   "preparo": null,
+   "valor_convenio": null,
+   "valor_particular": null,
+   "ver": "tórax"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32050097",
+   "exame": "Coração e vasos da base PA lateral",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32050097",
+   "exame": "Coração e vasos da base PA lateral oblíqua",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32030037",
+   "exame": "Costelas por hemitórax (ver arcos costais)",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": "arcos costais"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": null,
+   "exame": "CVB (mesmo tórax PA / perfil)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": "32030010",
+   "exame": "Esterno (ver articulação esternoclavicular)",
+   "preparo": null,
+   "valor_convenio": null,
+   "valor_particular": null,
+   "ver": "articulação esternoclavicular"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": null,
+   "exame": "Tórax PA",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": null,
+   "exame": "Tórax PA e perfil",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Tórax",
+   "codigo_tuss": null,
+   "exame": "Tórax PA lateral oblíquas",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": null,
+   "exame": "Abdome agudo",
+   "preparo": "P1",
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32080018",
+   "exame": "Abdome simples AP",
+   "preparo": "P1",
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32040032",
+   "exame": "Articulação sacroilíacas (ver bacia)",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "bacia"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32040032",
+   "exame": "Articulações sacroilíacas (ver bacia)",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "bacia"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32040016",
+   "exame": "Bacia",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": null,
+   "exame": "Bacia AP - batráquio (perfil)",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": null,
+   "exame": "Bacia inlet - outlet",
+   "preparo": "P1",
+   "valor_convenio": 70.0,
+   "valor_particular": 90.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32040016",
+   "exame": "Pelve (bacia) (ver bacia)",
+   "preparo": "P1",
+   "valor_convenio": null,
+   "valor_particular": null,
+   "ver": "bacia"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32040016",
+   "exame": "Quadril (bacia)",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Abdome, Bacia e Quadril",
+   "codigo_tuss": "32040024",
+   "exame": "Radiopelvimetria bacia 2 posições",
+   "preparo": "P1",
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030100",
+   "exame": "Antebraço",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030061",
+   "exame": "Articulação acromioclavicular (ver ombro)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "ombro"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030070",
+   "exame": "Articulação escapuloumeral (ver ombro)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "ombro"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030088",
+   "exame": "Braço ou úmero (braço AP + perfil)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030045",
+   "exame": "Clavícula AP",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Clavícula AP-axial",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030096",
+   "exame": "Cotovelo",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030096",
+   "exame": "Cotovelo AP perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030134",
+   "exame": "Idade óssea mãos e punhos",
+   "preparo": null,
+   "valor_convenio": 100.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030126",
+   "exame": "Mão (quirodáctilos) AP/perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030134",
+   "exame": "Mão e punho para idade óssea (quirodáctilos) - dedos",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Mão PA",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030134",
+   "exame": "Mãos e punho PA lateral e oblíquas",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Ombro AP",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030053",
+   "exame": "Ombro AP e perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Ombro AP perfil axial",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Ombro rotação interna e externa",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030134",
+   "exame": "Ossometria – mãos e punho (ver idade óssea)",
+   "preparo": null,
+   "valor_convenio": null,
+   "valor_particular": null,
+   "ver": "idade óssea"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Punho AP lateral oblíqua",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": "32030118",
+   "exame": "Punho AP lateral oblíquas",
+   "preparo": null,
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Punho PA e perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Superiores",
+   "codigo_tuss": null,
+   "exame": "Úmero (ver braço)",
+   "preparo": null,
+   "valor_convenio": null,
+   "valor_particular": null,
+   "ver": "braço"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040105",
+   "exame": "Antepé",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040040",
+   "exame": "Articulação coxofemoral (cada lado)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Articulação coxofemoral AP e perfil (cada lado)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040091",
+   "exame": "Articulação tibiotársica (ver tornozelo)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "tornozelo"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040113",
+   "exame": "Calcâneo axial",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Calcâneo axial perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040059",
+   "exame": "CCFF (ver articulação coxofemoral)",
+   "preparo": null,
+   "valor_convenio": null,
+   "valor_particular": null,
+   "ver": "articulação coxofemoral"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040059",
+   "exame": "Coxa ou fêmur AP/perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040121",
+   "exame": "Escanometria",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040040",
+   "exame": "Fêmur (ver coxa)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": "coxa"
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Joelho AP e perfil com apoio",
+   "preparo": null,
+   "valor_convenio": 80.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040067",
+   "exame": "Joelho AP lateral",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040148",
+   "exame": "Joelho AP lateral oblíqua + 3 axiais",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040075",
+   "exame": "Joelho ou patela AP lateral axial",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040156",
+   "exame": "Panorâmica de membros inferiores",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040016",
+   "exame": "Panorâmico da coxa femoral AP",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040105",
+   "exame": "Pé AP perfil",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Pé AP perfil e oblíqua",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040105",
+   "exame": "Pé ou pododáctilos PA",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040083",
+   "exame": "Perna AP perfil",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": "32040083",
+   "exame": "Tíbia (perna)",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Tornozelo AP perfil",
+   "preparo": null,
+   "valor_convenio": 50.0,
+   "valor_particular": 70.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Tornozelo PA lateral oblíqua",
+   "preparo": null,
+   "valor_convenio": 60.0,
+   "valor_particular": 80.0,
+   "ver": null
+  },
+  {
+   "grupo": "Raio-X",
+   "regiao": "Membros Inferiores",
+   "codigo_tuss": null,
+   "exame": "Tornozelo PA lateral oblíquas",
+   "preparo": null,
+   "valor_convenio": 90.0,
+   "valor_particular": 110.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Eletrocardiograma",
+   "preparo": null,
+   "valor_convenio": 40.0,
+   "valor_particular": 60.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Eletroencefalograma digital",
+   "preparo": "P2",
+   "valor_convenio": 50.0,
+   "valor_particular": 100.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Eletroencefalograma sono e vigília",
+   "preparo": "P3",
+   "valor_convenio": 90.0,
+   "valor_particular": 180.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Espirometria com broncodilatador",
+   "preparo": "P4",
+   "valor_convenio": 90.0,
+   "valor_particular": 180.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Espirometria simples",
+   "preparo": "P4",
+   "valor_convenio": 60.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Prova de função pulmonar",
+   "preparo": "P4",
+   "valor_convenio": 60.0,
+   "valor_particular": 120.0,
+   "ver": null
+  },
+  {
+   "grupo": "Exames complementares",
+   "regiao": null,
+   "codigo_tuss": null,
+   "exame": "Prova de função pulmonar com broncodilatador",
+   "preparo": "P4",
+   "valor_convenio": 80.0,
+   "valor_particular": 160.0,
+   "ver": null
+  }
+ ]
+}

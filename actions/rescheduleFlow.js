@@ -1,5 +1,5 @@
 import { supabase } from '../services/supabase.js';
-import { sendText } from '../services/evolutionApi.js';
+import { reply } from '../services/whatsappApi.js';
 
 /**
  * Formata data para dd/MM/yyyy (dia da semana)
@@ -34,10 +34,11 @@ function generateTimeSlots(startTime, endTime, intervalMinutes) {
 }
 
 /**
- * Inicia fluxo de reagendamento
- * Busca horários disponíveis e oferece 3 opções ao paciente
+ * Inicia fluxo de reagendamento.
+ * Busca horários disponíveis e oferece 3 opções ao paciente.
+ * replyMode espelha o canal do paciente ('text' ou 'audio').
  */
-export async function rescheduleFlow(appointment, notification) {
+export async function rescheduleFlow(appointment, notification, replyMode = 'text') {
   try {
     console.log(`[reschedule] Iniciando fluxo para appointment ${appointment.id}`);
 
@@ -133,9 +134,10 @@ export async function rescheduleFlow(appointment, notification) {
     // 5. Se nenhum horário disponível
     if (availableSlots.length === 0) {
       console.log('[reschedule] Nenhum horário disponível');
-      await sendText(
+      await reply(
         notification.patient_phone,
-        'Não encontramos horários disponíveis no momento. Entre em contato pelo (31) 3222-1000 para reagendamento.'
+        'Não encontramos horários disponíveis no momento. Entre em contato pelo (31) 3222-1000 para reagendamento.',
+        replyMode
       );
       return;
     }
@@ -160,14 +162,15 @@ export async function rescheduleFlow(appointment, notification) {
 
     message += '\nResponda com o número da opção desejada (1, 2 ou 3).';
 
-    await sendText(notification.patient_phone, message);
+    await reply(notification.patient_phone, message, replyMode);
 
     console.log(`[reschedule] Opções enviadas para ${appointment.patient_name}`);
   } catch (error) {
     console.error('[reschedule] Erro:', error);
-    await sendText(
+    await reply(
       notification.patient_phone,
-      'Desculpe, ocorreu um erro ao buscar horários disponíveis. Por favor, entre em contato com a clínica para reagendar.'
+      'Desculpe, ocorreu um erro ao buscar horários disponíveis. Por favor, entre em contato com a clínica para reagendar.',
+      replyMode
     );
   }
 }

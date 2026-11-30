@@ -1,0 +1,117 @@
+grupo;regiao;codigo_tuss;exame;preparo;valor_convenio;valor_particular
+Raio-X;Crânio e Face;32010141;Adenoides lateral;Livre;50,00;70,00
+Raio-X;Crânio e Face;32010125;Arcos zigomáticos, malar e estiloides AP oblíquas;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010133;Articulação temporomandibular bilateral (ver seios da face);Livre;60,00;80,00
+Raio-X;Crânio e Face;32010150;Cavum lateral Hirtz;Livre;50,00;70,00
+Raio-X;Crânio e Face;32010168;Condutos auditivos internos;Livre;100,00;120,00
+Raio-X;Crânio e Face;32010010;Crânio PA lateral;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010028;Crânio PA lateral Bretton;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010036;Crânio PA lateral oblíqua ou Bretton Hirtz;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010044;Mastoides / rochedos bilateral;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010109;Maxilar inferior PA oblíqua;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010060;Órbitas PA lateral oblíqua Hirtz;Livre;60,00;80,00
+Raio-X;Crânio e Face;32010117;Ossos da face / ossos do nariz;Livre;50,00;70,00
+Raio-X;Crânio e Face;32010079;Seios da face FN MN lateral (AF/SAF);Livre;60,00;80,00
+Raio-X;Crânio e Face;32010087;Seios da face FN MN lateral Hirtz (SAF);Livre;60,00;80,00
+Raio-X;Crânio e Face;32010095;Sela turca PA lateral Bretton;Livre;60,00;80,00
+Raio-X;Coluna Vertebral;;Cóccix sacroilíacas AP perfil;Livre;60,00;80,00
+Raio-X;Coluna Vertebral;32020023;Coluna cervical AP + lateral T.O. oblíqua;Livre;90,00;110,00
+Raio-X;Coluna Vertebral;;Coluna cervical AP + lateral T.O. oblíquas;Livre;100,00;120,00
+Raio-X;Coluna Vertebral;32020015;Coluna cervical AP + lateral T.O. ou flexão;Livre;100,00;120,00
+Raio-X;Coluna Vertebral;;Coluna cervical AP perfil;Livre;60,00;80,00
+Raio-X;Coluna Vertebral;;Coluna dorsal (ver coluna torácica);Livre;100,00;120,00
+Raio-X;Coluna Vertebral;;Coluna dorsolombar (ver coluna lombossacra);Livre;90,00;110,00
+Raio-X;Coluna Vertebral;;Coluna lombar (ver coluna lombossacra);Livre;60,00;80,00
+Raio-X;Coluna Vertebral;32020015;Coluna lombar AP lateral T.O. flexão;P1;90,00;110,00
+Raio-X;Coluna Vertebral;32020023;Coluna lombar AP lateral T.O. oblíqua;P1;90,00;110,00
+Raio-X;Coluna Vertebral;;Coluna lombar AP lateral T.O. oblíquas;P1;100,00;120,00
+Raio-X;Coluna Vertebral;32020066;Coluna lombossacra;P1;60,00;80,00
+Raio-X;Coluna Vertebral;32020074;Coluna lombossacra 5 incidências c/ oblíqua;P1;100,00;120,00
+Raio-X;Coluna Vertebral;32020074;Coluna lombossacra AP perfil;P1;100,00;120,00
+Raio-X;Coluna Vertebral;32020074;Coluna lombossacra com oblíquas e com seletivas (para L5/S1);P1;100,00;120,00
+Raio-X;Coluna Vertebral;32020104;Coluna para escoliose: PA lateral;Livre;60,00;80,00
+Raio-X;Coluna Vertebral;;Coluna torácica / dorsal AP / perfil / oblíqua;P1;100,00;120,00
+Raio-X;Coluna Vertebral;;Coluna torácica / dorsal AP / perfil / oblíquas;P1;100,00;120,00
+Raio-X;Coluna Vertebral;;Coluna toracolombar (torácica + lombar);P1;120,00;140,00
+Raio-X;Coluna Vertebral;;Coluna toracolombar (torácica + lombar);P1;100,00;120,00
+Raio-X;Coluna Vertebral;;Coluna total (panorâmico da coluna);P1;175,00;195,00
+Raio-X;Coluna Vertebral;;Coluna vertebral (cervical + tórax + lombar);P1;180,00;200,00
+Raio-X;Coluna Vertebral;32020074;Foco L4 e L5 (RX coluna lombossacra);Livre;100,00;120,00
+Raio-X;Coluna Vertebral;;Panorâmica da coluna;P1;175,00;195,00
+Raio-X;Coluna Vertebral;32020015;Pescoço;Livre;60,00;80,00
+Raio-X;Coluna Vertebral;32020090;Sacrococcígea;Livre;60,00;80,00
+Raio-X;Tórax;32030037;Arcos costais/costelas;Livre;50,00;70,00
+Raio-X;Tórax;;Arcos costais/costelas oblíquas;Livre;60,00;80,00
+Raio-X;Tórax;32030029;Articulação esternoclavicular;Livre;60,00;80,00
+Raio-X;Tórax;32050054;Campos pleuro-pulmonares (ver tórax);Livre;Consultar;Consultar
+Raio-X;Tórax;32050097;Coração e vasos da base PA lateral;Livre;100,00;120,00
+Raio-X;Tórax;32050097;Coração e vasos da base PA lateral oblíqua;Livre;100,00;120,00
+Raio-X;Tórax;32030037;Costelas por hemitórax (ver arcos costais);Livre;100,00;120,00
+Raio-X;Tórax;;CVB (mesmo tórax PA / perfil);Livre;60,00;80,00
+Raio-X;Tórax;32030010;Esterno (ver articulação esternoclavicular);Livre;Consultar;Consultar
+Raio-X;Tórax;;Tórax PA;Livre;60,00;80,00
+Raio-X;Tórax;;Tórax PA e perfil;Livre;80,00;100,00
+Raio-X;Tórax;;Tórax PA lateral oblíquas;Livre;80,00;100,00
+Raio-X;Abdome, Bacia e Quadril;;Abdome agudo;P1;90,00;110,00
+Raio-X;Abdome, Bacia e Quadril;32080018;Abdome simples AP;P1;50,00;70,00
+Raio-X;Abdome, Bacia e Quadril;32040032;Articulação sacroilíacas (ver bacia);P1;60,00;80,00
+Raio-X;Abdome, Bacia e Quadril;32040032;Articulações sacroilíacas (ver bacia);P1;60,00;80,00
+Raio-X;Abdome, Bacia e Quadril;32040016;Bacia;P1;60,00;80,00
+Raio-X;Abdome, Bacia e Quadril;;Bacia AP - batráquio (perfil);P1;60,00;80,00
+Raio-X;Abdome, Bacia e Quadril;;Bacia inlet - outlet;P1;70,00;90,00
+Raio-X;Abdome, Bacia e Quadril;32040016;Pelve (bacia) (ver bacia);P1;Consultar;Consultar
+Raio-X;Abdome, Bacia e Quadril;32040016;Quadril (bacia);P1;60,00;80,00
+Raio-X;Abdome, Bacia e Quadril;32040024;Radiopelvimetria bacia 2 posições;P1;60,00;80,00
+Raio-X;Membros Superiores;32030100;Antebraço;Livre;50,00;70,00
+Raio-X;Membros Superiores;32030061;Articulação acromioclavicular (ver ombro);Livre;60,00;80,00
+Raio-X;Membros Superiores;32030070;Articulação escapuloumeral (ver ombro);Livre;60,00;80,00
+Raio-X;Membros Superiores;32030088;Braço ou úmero (braço AP + perfil);Livre;60,00;80,00
+Raio-X;Membros Superiores;32030045;Clavícula AP;Livre;50,00;70,00
+Raio-X;Membros Superiores;;Clavícula AP-axial;Livre;60,00;80,00
+Raio-X;Membros Superiores;32030096;Cotovelo;Livre;60,00;80,00
+Raio-X;Membros Superiores;32030096;Cotovelo AP perfil;Livre;60,00;80,00
+Raio-X;Membros Superiores;32030134;Idade óssea mãos e punhos;Livre;100,00;120,00
+Raio-X;Membros Superiores;32030126;Mão (quirodáctilos) AP/perfil;Livre;60,00;80,00
+Raio-X;Membros Superiores;32030134;Mão e punho para idade óssea (quirodáctilos) - dedos;Livre;80,00;100,00
+Raio-X;Membros Superiores;;Mão PA;Livre;50,00;70,00
+Raio-X;Membros Superiores;32030134;Mãos e punho PA lateral e oblíquas;Livre;80,00;100,00
+Raio-X;Membros Superiores;;Ombro AP;Livre;50,00;70,00
+Raio-X;Membros Superiores;32030053;Ombro AP e perfil;Livre;60,00;80,00
+Raio-X;Membros Superiores;;Ombro AP perfil axial;Livre;80,00;100,00
+Raio-X;Membros Superiores;;Ombro rotação interna e externa;Livre;60,00;80,00
+Raio-X;Membros Superiores;32030134;Ossometria – mãos e punho (ver idade óssea);Livre;Consultar;Consultar
+Raio-X;Membros Superiores;;Punho AP lateral oblíqua;Livre;80,00;100,00
+Raio-X;Membros Superiores;32030118;Punho AP lateral oblíquas;Livre;90,00;110,00
+Raio-X;Membros Superiores;;Punho PA e perfil;Livre;60,00;80,00
+Raio-X;Membros Superiores;;Úmero (ver braço);Livre;Consultar;Consultar
+Raio-X;Membros Inferiores;32040105;Antepé;Livre;50,00;70,00
+Raio-X;Membros Inferiores;32040040;Articulação coxofemoral (cada lado);Livre;60,00;80,00
+Raio-X;Membros Inferiores;;Articulação coxofemoral AP e perfil (cada lado);Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040091;Articulação tibiotársica (ver tornozelo);Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040113;Calcâneo axial;Livre;50,00;70,00
+Raio-X;Membros Inferiores;;Calcâneo axial perfil;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040059;CCFF (ver articulação coxofemoral);Livre;Consultar;Consultar
+Raio-X;Membros Inferiores;32040059;Coxa ou fêmur AP/perfil;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040121;Escanometria;Livre;80,00;100,00
+Raio-X;Membros Inferiores;32040040;Fêmur (ver coxa);Livre;60,00;80,00
+Raio-X;Membros Inferiores;;Joelho AP e perfil com apoio;Livre;80,00;100,00
+Raio-X;Membros Inferiores;32040067;Joelho AP lateral;Livre;50,00;70,00
+Raio-X;Membros Inferiores;32040148;Joelho AP lateral oblíqua + 3 axiais;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040075;Joelho ou patela AP lateral axial;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040156;Panorâmica de membros inferiores;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040016;Panorâmico da coxa femoral AP;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040105;Pé AP perfil;Livre;50,00;70,00
+Raio-X;Membros Inferiores;;Pé AP perfil e oblíqua;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040105;Pé ou pododáctilos PA;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040083;Perna AP perfil;Livre;60,00;80,00
+Raio-X;Membros Inferiores;32040083;Tíbia (perna);Livre;60,00;80,00
+Raio-X;Membros Inferiores;;Tornozelo AP perfil;Livre;50,00;70,00
+Raio-X;Membros Inferiores;;Tornozelo PA lateral oblíqua;Livre;60,00;80,00
+Raio-X;Membros Inferiores;;Tornozelo PA lateral oblíquas;Livre;90,00;110,00
+Exames complementares;;;Eletrocardiograma;Livre;40,00;60,00
+Exames complementares;;;Eletroencefalograma digital;P2;50,00;100,00
+Exames complementares;;;Eletroencefalograma sono e vigília;P3;90,00;180,00
+Exames complementares;;;Espirometria com broncodilatador;P4;90,00;180,00
+Exames complementares;;;Espirometria simples;P4;60,00;120,00
+Exames complementares;;;Prova de função pulmonar;P4;60,00;120,00
+Exames complementares;;;Prova de função pulmonar com broncodilatador;P4;80,00;160,00

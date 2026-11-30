@@ -1,0 +1,718 @@
+[
+  {
+    "name": "crm_retorno_chegando",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "R1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Já está chegando a hora de você voltar {{2}} para manter seu acompanhamento em dia. Temos horários com {{3}} {{4}}. Quer que a gente reserve um para você? É só responder com o dia de sua preferência.",
+        "example": {
+          "body_text": [
+            [
+              "Amanda",
+              "à psicóloga",
+              "Thaís Bontempo",
+              "na quarta (02/12) à tarde"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_retorno_vencido",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "R2",
+      "R3"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Está na hora de você voltar {{2}}: manter o acompanhamento em dia faz toda a diferença. Abrimos horários com {{3}} {{4}}. Quer que a gente reserve um para você? É só responder com o dia de sua preferência.",
+        "example": {
+          "body_text": [
+            [
+              "Geraldo",
+              "ao gastroenterologista",
+              "a gastroenterologista Dra. Rachel Mattos",
+              "na terça (01/12) à tarde"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_reativacao_vip",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "A1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}, tudo bem? Aqui é da Clínica Carijós. Sentimos sua falta por aqui! Abrimos horários de {{2}} com {{3}} {{4}}. Posso reservar um para você? É só responder com o dia de sua preferência.",
+        "example": {
+          "body_text": [
+            [
+              "Wanderlucia",
+              "dermatologia",
+              "o dermatologista Dr. Ricardo Watson",
+              "na terça (01/12) pela manhã e na quinta (03/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_reativacao_horarios",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "A2",
+      "A3"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Faz um tempo que você não vem cuidar da saúde com a gente. Estamos com horários de {{2}} com {{3}} {{4}}. Quer aproveitar e reservar? É só responder esta mensagem.",
+        "example": {
+          "body_text": [
+            [
+              "Maria",
+              "oftalmologia",
+              "o oftalmologista Dr. João Victor Scopel",
+              "na quarta (02/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_reativacao_checkup",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Faz um tempo que você não vem cuidar da saúde com a gente. Que tal fechar o ano com um check-up? Temos horários com {{2}} {{3}}. Quer que a gente reserve um para você? É só responder esta mensagem.",
+        "example": {
+          "body_text": [
+            [
+              "Paulo",
+              "o clínico geral Dr. Viriato",
+              "na terça (01/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Me liguem"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_exame_anual",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "E1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Já faz cerca de 1 ano {{2}} com a gente. Que tal deixar o check-up em dia antes do fim do ano? Responda esta mensagem que a gente te orienta e já deixa tudo pronto.",
+        "example": {
+          "body_text": [
+            [
+              "Laura",
+              "dos seus exames de laboratório"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Me liguem"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_checkup_2a5",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "C1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós, no Centro de BH. Faz um tempo que você não vem nos visitar, e queremos lembrar que continuamos aqui para cuidar de você. {{2}} Atendemos mais de 20 especialidades, como cardiologia, dermatologia, ortopedia, oftalmologia, otorrino e angiologia. Quer que a gente reserve um horário para você? É só responder esta mensagem.",
+        "example": {
+          "body_text": [
+            [
+              "Carlos",
+              "Que tal fechar o ano com o seu check-up do homem em dia? Em dezembro temos horários com clínico geral, cardiologista e urologista, além de eletrocardiograma e exames de laboratório no mesmo lugar."
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Me liguem"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_curto_retorno_chegando",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "R1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Oi, {{1}}! Aqui é da Clínica Carijós. Está chegando a hora de voltar {{2}}. Temos horário com {{3}} {{4}}. Quer que eu reserve?",
+        "example": {
+          "body_text": [
+            [
+              "Beatriz",
+              "ao dermatologista",
+              "Dr. Ricardo Watson",
+              "na terça (01/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_curto_retorno_vencido",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "R2",
+      "R3"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Oi, {{1}}! Aqui é da Clínica Carijós. Já passou da hora de voltar {{2}}. Temos horário com {{3}} {{4}}. Quer que eu reserve?",
+        "example": {
+          "body_text": [
+            [
+              "Geraldo",
+              "ao cardiologista",
+              "Dr. Gilson Araújo",
+              "na terça (01/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_curto_consulta",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "A1",
+      "A2",
+      "A3",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Oi, {{1}}! Aqui é da Clínica Carijós. Você ainda quer marcar sua consulta de {{2}}? Abrimos horário com {{3}} {{4}}. Quer que eu reserve?",
+        "example": {
+          "body_text": [
+            [
+              "Maria",
+              "cardiologia",
+              "Dr. Gilson Araújo",
+              "na terça (01/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_curto_checkup_horario",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Oi, {{1}}! Aqui é da Clínica Carijós. Você ainda quer fazer seu check-up este ano? Temos horário com {{2}} {{3}}. Quer que eu reserve?",
+        "example": {
+          "body_text": [
+            [
+              "Paulo",
+              "o clínico geral Dr. Viriato",
+              "na terça (01/12) pela manhã"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Me liguem"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_curto_exame_anual",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "E1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Oi, {{1}}! Aqui é da Clínica Carijós. Já faz cerca de 1 ano {{2}}. Quer deixar tudo em dia antes das festas?",
+        "example": {
+          "body_text": [
+            [
+              "Laura",
+              "dos seus exames de laboratório"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Me liguem"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_curto_checkup",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "C1"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Oi, {{1}}! Aqui é da Clínica Carijós, no Centro de BH. Você ainda pensa em fazer um check-up antes do fim do ano? Temos clínico geral e exames de laboratório no mesmo lugar.",
+        "example": {
+          "body_text": [
+            [
+              "Carlos"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Me liguem"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_oferta_followup",
+    "language": "pt_BR",
+    "category": "MARKETING",
+    "_trilhas": [
+      "FUP"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Ainda temos horários com {{2}} {{3}}. Quer que a gente reserve um para você? É só responder com o dia de sua preferência.",
+        "example": {
+          "body_text": [
+            [
+              "Rodrigo",
+              "Dr. Viriato",
+              "na quinta (03/12) pela manhã e na sexta (04/12) à tarde"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "FOOTER",
+        "text": "Para não receber mais, toque em Parar mensagens."
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Quero agendar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Outro dia"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Parar mensagens",
+            "_opt_out": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_reagendar_falta",
+    "language": "pt_BR",
+    "category": "UTILITY",
+    "_trilhas": [
+      "FALTA"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é da Clínica Carijós. Vimos que não foi possível comparecer à sua consulta com {{2}} em {{3}}. Quer remarcar? Responda esta mensagem que encontramos um novo horário para você.",
+        "example": {
+          "body_text": [
+            [
+              "Ana",
+              "Dr. Gilson Araújo",
+              "02/12"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Remarcar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Não preciso"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "crm_retomar_atendimento",
+    "language": "pt_BR",
+    "category": "UTILITY",
+    "_trilhas": [
+      "(atendente)"
+    ],
+    "components": [
+      {
+        "type": "BODY",
+        "text": "Olá, {{1}}! Aqui é {{2}}, da Clínica Carijós. Estou retomando o seu atendimento sobre {{3}}. Podemos continuar por aqui?",
+        "example": {
+          "body_text": [
+            [
+              "Maria",
+              "a Juliana",
+              "o agendamento com a dermatologista"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "Sim, continuar"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "Não preciso mais"
+          }
+        ]
+      }
+    ]
+  }
+]
