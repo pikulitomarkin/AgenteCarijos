@@ -60,7 +60,7 @@ export async function rescheduleFlow(appointment, notification, replyMode = 'tex
     // 2. Buscar médicos com essa especialidade
     const { data: doctors, error: doctorsError } = await supabase
       .from('doctors')
-      .select('id, name')
+      .select('id, full_name')
       .or(`specialty.eq.${specialty},specialties.cs.{${specialty}}`)
       .eq('active', true)
       .is('deleted_at', null);
@@ -123,7 +123,7 @@ export async function rescheduleFlow(appointment, notification, replyMode = 'tex
           const doctorInfo = doctors.find(d => d.id === slot.doctor_id);
           availableSlots.push({
             doctor_id: slot.doctor_id,
-            doctor_name: doctorInfo?.name || 'Médico',
+            doctor_name: doctorInfo?.full_name || 'Médico',
             date: slot.date,
             time: time
           });

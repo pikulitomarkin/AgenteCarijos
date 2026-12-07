@@ -1,7 +1,8 @@
 import { supabase } from './supabase.js';
 import { phoneVariants, samePhone, canonicalLocal } from './phone.js';
-import { orcarExames } from './exames.js';
-import { gerarOrcamentoPdf, nomeArquivo, brl } from './orcamentoPdf.js';
+import { orcarExames, codigoPreparo } from './exames.js';
+import { gerarOrcamentoPdf, nomeArquivo, brl, resumoOrcamento } from './orcamentoPdf.js';
+import { FORMAS_TABELA } from './precosExames.js';
 import { sendDocument } from './whatsappApi.js';
 import { transferirAtendente } from './atendimento.js';
 
@@ -154,7 +155,15 @@ export async function getClinicCatalogText() {
 
 /** Acha o convênio cadastrado mais provável para o que o paciente escreveu
  * ("metropax", "grupo zelo", "viver feliz"). Retorna { match } ou { options }. */
+// Apelidos que os pacientes usam para convênios cadastrados com outro nome
+// (vistos nas conversas: "Assembleia"/"Bancada dos Deputados" = ASLEMG).
+const APELIDOS_CONVENIO = [
+  [/\b(ASSEMBLEIA|ALMG|DEPUTADOS?)\b/, 'ASLEMG'],
+  [/^ZELO$/, 'GRUPO ZELO'],
+];
 async function resolveInsurance(raw) {
+  const apelido = APELIDOS_CONVENIO.find(([re]) => re.test(normalizeName(raw)));
+  if (apelido) raw = apelido[1];
   const { data, error } = await supabase
     .from('insurances')
     .select('name, is_billable')
@@ -419,6 +428,7 @@ export const TOOLS = [
           data: { type: 'string', description: 'Data no formato YYYY-MM-DD' },
           horario: { type: 'string', description: 'Horário no formato HH:MM' },
           convenio: { type: 'string', description: 'Nome do convênio, ou "Particular"' },
+          observacao: { type: 'string', description: 'Recado para a recepção (opcional). Ex: "Paciente informou convênio Cenbréia (não cadastrado) — conferir desconto na chegada".' },
         },
         required: ['paciente_nome', 'medico_nome', 'data', 'horario', 'convenio'],
       },
@@ -435,6 +445,7 @@ export const TOOLS = [
           appointment_id: { type: 'string', description: 'ID da consulta a ser remarcada (vem de buscar_consultas_paciente)' },
           nova_data: { type: 'string', description: 'Nova data no formato YYYY-MM-DD' },
           novo_horario: { type: 'string', description: 'Novo horário no formato HH:MM' },
+          paciente_nome: { type: 'string', description: 'Nome completo do paciente — só quando a consulta foi achada por buscar_consulta_por_nome (marcada com outro telefone).' },
         },
         required: ['appointment_id', 'nova_data', 'novo_horario'],
       },
@@ -449,6 +460,7 @@ export const TOOLS = [
         type: 'object',
         properties: {
           appointment_id: { type: 'string', description: 'ID da consulta a ser cancelada' },
+          paciente_nome: { type: 'string', description: 'Nome completo do paciente — só quando a consulta foi achada por buscar_consulta_por_nome (marcada com outro telefone).' },
         },
         required: ['appointment_id'],
       },
@@ -458,12 +470,12 @@ export const TOOLS = [
     type: 'function',
     function: {
       name: 'orcar_exames',
-      description: 'Consulta a TABELA DE EXAMES da clínica (Raio-X por região do corpo, Eletrocardiograma, Eletroencefalograma, Espirometria e Prova de função pulmonar): valor convênio/particular, preparo (P1 a P4) e como é o atendimento (sem agendamento, ordem de chegada). Use para orçamento, preparo ou dúvida sobre esses exames, inclusive com a lista de exames lida de um pedido médico enviado em foto. Exames fora dessa tabela (ultrassom, tomografia, ressonância, sangue, ecocardiograma etc.) voltam em "fora_da_tabela".',
+      description: 'Consulta a TABELA DE EXAMES da clínica: Raio-X por região do corpo, Eletrocardiograma, Eletroencefalograma, Espirometria, Prova de função pulmonar e LABORATÓRIO (exames de sangue, urina e fezes: hemograma, glicose, TSH, TGO/TGP, colesterol, urina rotina/EAS, parasitológico/EPF, vitaminas etc.). Traz o valor de cada exame (imagem/complementares: convênio ou particular, mesmo valor em qualquer forma de pagamento; laboratório: sempre tabela particular, com o valor de cada forma de pagamento), o total, os totais por forma de pagamento, o DESCONTO máximo da regra, o preparo (P1–P4 e os do laboratório: jejum, urina, fezes...) e como é o atendimento (sem agendamento, ordem de chegada; coleta do laboratório de segunda a sábado, 7h às 10h). Use para orçamento, preparo ou dúvida sobre esses exames, inclusive com a lista lida de um pedido médico enviado em foto. Exames fora da tabela (ultrassom, tomografia, ressonância, ecocardiograma, mamografia etc.) voltam em "fora_da_tabela".',
       parameters: {
         type: 'object',
         properties: {
-          exames: { type: 'array', items: { type: 'string' }, description: 'Um item por exame, como o paciente escreveu ou como está no pedido médico (ex: ["RX tórax PA e perfil", "Eletrocardiograma"]). Pode incluir o código TUSS.' },
-          convenio: { type: 'string', description: 'Nome do convênio do paciente, ou "Particular". Se o paciente ainda não disse, omita — a resposta traz os dois valores.' },
+          exames: { type: 'array', items: { type: 'string' }, description: 'Um item por exame, como o paciente escreveu ou como está no pedido médico (ex: ["RX tórax PA e perfil", "Eletrocardiograma", "hemograma", "TSH"]). Pode incluir o código TUSS.' },
+          convenio: { type: 'string', description: 'Nome do convênio do paciente, ou "Particular". Se o paciente ainda não disse, omita — a resposta traz os dois valores de Raio-X/complementares (laboratório é sempre particular).' },
         },
         required: ['exames'],
       },
@@ -473,7 +485,7 @@ export const TOOLS = [
     type: 'function',
     function: {
       name: 'enviar_orcamento_pdf',
-      description: 'Gera o PDF do orçamento de exames no modelo da clínica (nome do paciente, data, exames com valores, formas de pagamento, total e preparo) e ENVIA no WhatsApp do paciente. OBRIGATÓRIO para concluir todo pedido de orçamento/valor de exames da tabela: chame depois de já ter informado os valores (orcar_exames) e de resolver os ambíguos com o paciente. Os valores são recalculados pela tabela. Não serve para exames fora da tabela.',
+      description: 'Gera o PDF do orçamento de exames no modelo da clínica (nome do paciente, data, exames com valores, total por forma de pagamento, desconto máximo da regra, preparo e horários) e ENVIA no WhatsApp do paciente. OBRIGATÓRIO para concluir todo pedido de orçamento/valor de exames da tabela (Raio-X, complementares e laboratório): chame depois de já ter informado os valores (orcar_exames) e de resolver os ambíguos com o paciente. Os valores são recalculados pela tabela. Não serve para exames fora da tabela.',
       parameters: {
         type: 'object',
         properties: {
@@ -508,6 +520,7 @@ export const TOOLS = [
         type: 'object',
         properties: {
           appointment_id: { type: 'string', description: 'ID da consulta a ser confirmada (vem de buscar_consultas_paciente)' },
+          paciente_nome: { type: 'string', description: 'Nome completo do paciente — só quando a consulta foi achada por buscar_consulta_por_nome (marcada com outro telefone).' },
         },
         required: ['appointment_id'],
       },
@@ -516,8 +529,40 @@ export const TOOLS = [
   {
     type: 'function',
     function: {
+      name: 'alterar_convenio_consulta',
+      description: 'Troca o convênio (ou passa para particular) de uma consulta que JÁ está marcada, sem mudar médico, data ou horário. Use quando o paciente marcou como particular e depois informa o convênio, ou vice-versa. Use buscar_consultas_paciente (ou buscar_consulta_por_nome) antes para achar o appointment_id. SÓ chame depois do paciente confirmar.',
+      parameters: {
+        type: 'object',
+        properties: {
+          appointment_id: { type: 'string', description: 'ID da consulta' },
+          convenio: { type: 'string', description: 'Nome do convênio como o paciente falou, ou "Particular"' },
+          paciente_nome: { type: 'string', description: 'Nome completo do paciente — só quando a consulta foi achada por buscar_consulta_por_nome (marcada com outro telefone).' },
+        },
+        required: ['appointment_id', 'convenio'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'buscar_consulta_por_nome',
+      description: 'Procura consultas FUTURAS pelo NOME COMPLETO do paciente, para quando buscar_consultas_paciente não achou nada pelo telefone (a consulta foi marcada com outro número). Peça o nome completo do paciente e, se puder, a data ou o médico. Só retorna consultas cujo nome bate exatamente.',
+      parameters: {
+        type: 'object',
+        properties: {
+          nome_completo: { type: 'string', description: 'Nome completo do paciente (nome e sobrenome)' },
+          data: { type: 'string', description: 'Data da consulta YYYY-MM-DD, se o paciente souber' },
+          medico: { type: 'string', description: 'Nome do médico, se o paciente souber' },
+        },
+        required: ['nome_completo'],
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
       name: 'transferir_atendente',
-      description: 'Passa a conversa para uma atendente HUMANA da equipe (a IA para de responder até a equipe devolver). Use quando o paciente pedir atendente/humano/pessoa, quando ele aceitar a oferta de falar com a equipe por um assunto que você não resolve, ou quando ele estiver frustrado/repetindo sem solução. Antes, avise o paciente em uma frase. Na ligação, registra o pedido para a equipe retornar o contato pelo WhatsApp.',
+      description: 'Passa a conversa para uma atendente HUMANA da equipe (a IA para de responder até a equipe devolver). Use SÓ quando: o paciente pedir atendente/humano/pessoa; pedido de desconto em consulta, ou em exames MAIOR que o máximo da regra (o máximo da regra você mesma informa, vem em orcar_exames); reembolso, nota fiscal, documentos ou reclamação; ou paciente frustrado/repetindo sem solução. NÃO use para convênio não cadastrado, dia sem vaga, consulta não achada pelo telefone ou informação que falta — essas têm ferramentas e regras próprias. Antes, avise o paciente em uma frase. Na ligação, registra o pedido para a equipe retornar o contato pelo WhatsApp.',
       parameters: {
         type: 'object',
         properties: {
@@ -534,14 +579,27 @@ export const TOOLS = [
  * Executa a tool chamada pelo modelo. patientPhone/patientName vêm da conversa (nunca do modelo).
  * conversationId só existe no chat; a ligação (voice/) não tem conversa aberta → canal 'voz'.
  */
+const ehParticular = (conv) => !conv || /^(PARTICULAR|SEM CONVENIO|NENHUM|NAO TENHO)$/.test(normalizeName(conv));
+
 /** Convênio informado para exames → valor de convênio (cadastrado) ou particular. */
 async function resolverConvenioExame(conv) {
-  if (!conv || /^(PARTICULAR|SEM CONVENIO|NENHUM|NAO TENHO)$/.test(normalizeName(conv))) return { usaConvenio: false };
+  if (ehParticular(conv)) return { usaConvenio: false };
   const ins = await resolveInsurance(conv);
   if (ins.match) return { usaConvenio: true, convenioNome: ins.match.name };
   if (ins.options?.length) return { retorno: { aviso: `"${conv}" bate com mais de um convênio cadastrado. Pergunte qual é.`, opcoes: ins.options } };
   return { usaConvenio: false, aviso: `O convênio "${conv}" não está cadastrado na clínica: informe o valor particular e diga que a recepção confirma no dia se há valor de convênio.` };
 }
+
+/**
+ * Pedido só de laboratório: o laboratório é sempre pela tabela particular, então não precisa
+ * resolver o convênio (nem perguntar "convênio ou particular?").
+ */
+function soLaboratorio(lista) {
+  const previa = orcarExames(lista);
+  const todos = [...previa.itens, ...(previa.ambiguos || []).flatMap(a => a.opcoes)];
+  return todos.length > 0 && todos.every(i => i.tipo === 'Laboratório');
+}
+const AVISO_LAB_CONVENIO = 'Laboratório: valores da tabela particular. A cobertura do convênio para os exames de laboratório é confirmada na recepção.';
 
 // Evita mandar o mesmo PDF duas vezes seguidas (o modelo às vezes repete a chamada).
 const pdfsEnviados = new Map(); // chave → timestamp
@@ -554,17 +612,29 @@ async function enviarOrcamentoPdf(args, { patientPhone, patientName }) {
   const nome = String(args.nome_paciente || '').trim() || patientName || '';
   if (!nome) return { erro: 'Pergunte o nome completo do paciente antes de enviar o PDF.' };
   const conv = String(args.convenio || '').trim();
-  const rc = await resolverConvenioExame(conv);
-  if (rc.retorno) return rc.retorno;
+  let rc = { usaConvenio: false };
+  if (!soLaboratorio(lista)) {
+    rc = await resolverConvenioExame(conv);
+    if (rc.retorno) return rc.retorno;
+  }
   const orc = orcarExames(lista, { convenio: rc.usaConvenio });
   if (!orc.itens.length) return { erro: 'Nenhum desses exames foi encontrado na tabela; nada foi enviado. Confira os nomes com orcar_exames.', ambiguos: orc.ambiguos, nao_encontrados: orc.nao_encontrados, fora_da_tabela: orc.fora_da_tabela };
-  const itens = orc.itens.map(i => ({ exame: i.exame, tipo: i.tipo, valor: i.valor_aplicado ?? null, preparo: /^P\d/.test(i.preparo) ? i.preparo.slice(0, 2) : null }));
+  const itens = orc.itens.map(i => ({
+    exame: i.exame, tipo: i.tipo, valor: i.valor_aplicado ?? null, preparo: codigoPreparo(i.preparo),
+    // Laboratório: valor de cada forma de pagamento (imagem/complementares: valor único).
+    precos: i.valores_por_forma ? FORMAS_TABELA.map(f => i.valores_por_forma[f]) : undefined,
+  }));
+  const temLab = itens.some(i => i.precos);
+  const avisos = temLab && !ehParticular(conv) ? [AVISO_LAB_CONVENIO] : [];
   const naoIncluidos = [...(orc.ambiguos || []).map(a => a.pedido), ...(orc.nao_encontrados || []), ...(orc.fora_da_tabela || [])];
   const chave = `${patientPhone}|${nome}|${rc.usaConvenio}|${itens.map(i => i.exame).sort().join(';')}`;
   if (Date.now() - (pdfsEnviados.get(chave) || 0) < PDF_REPETIDO_MS) return { sucesso: true, ja_enviado: true, obs: 'Este mesmo orçamento já foi enviado em PDF há pouco; não reenvie.' };
-  const pagamento = rc.usaConvenio ? `Convênio ${rc.convenioNome} (valores de convênio)` : 'Particular';
+  const pagamento = rc.usaConvenio
+    ? `Convênio ${rc.convenioNome} (valores de convênio${temLab ? ' para Raio-X/ECG/EEG/espirometria; laboratório pela tabela particular' : ''})`
+    : 'Particular';
+  const resumo = resumoOrcamento(itens);
   try {
-    const pdf = await gerarOrcamentoPdf({ paciente: nome, pagamento, itens, naoIncluidos });
+    const pdf = await gerarOrcamentoPdf({ paciente: nome, pagamento, itens, naoIncluidos, avisos });
     const arquivo = nomeArquivo(nome);
     // Testes (tests/casos-agente.mjs): ORCAMENTO_PDF_TESTE_DIR grava o PDF em vez de mandar pelo WhatsApp.
     if (process.env.ORCAMENTO_PDF_TESTE_DIR) {
@@ -575,13 +645,18 @@ async function enviarOrcamentoPdf(args, { patientPhone, patientName }) {
       await sendDocument(patientPhone, pdf, arquivo, `Orçamento de exames – ${nome}`);
     }
     pdfsEnviados.set(chave, Date.now());
-    const total = itens.reduce((s, i) => s + (i.valor || 0), 0);
     return {
       sucesso: true, arquivo, paciente: nome, pagamento,
-      exames_no_pdf: itens.map(i => `${i.exame}: ${i.valor == null ? 'valor a confirmar' : brl(i.valor)}`),
-      total_dinheiro_pix: brl(total),
+      exames_no_pdf: itens.map(i => `${i.exame}: ${i.valor == null ? 'valor a confirmar' : brl(i.valor)}${i.precos ? ' (dinheiro/PIX)' : ''}`),
+      total_dinheiro_pix: brl(resumo.total),
+      formas_pagamento: temLab
+        ? resumo.formas.map(f => `${f.forma}: ${brl(f.valor)}${f.parcela ? ` (2x de ${brl(f.parcela)})` : ''}`)
+        : 'mesmo valor em qualquer forma de pagamento',
+      desconto_na_recepcao: resumo.desconto_max_pct > 0
+        ? `até ${resumo.desconto_max_pct}% (está no PDF: "${resumo.linha_desconto}")`
+        : 'sem desconto pela regra (o desconto começa em orçamentos acima de R$ 100,00 em dinheiro/PIX)',
       nao_incluidos: naoIncluidos.length ? naoIncluidos : undefined,
-      aviso: rc.aviso,
+      aviso: [rc.aviso, ...avisos].filter(Boolean).join(' ') || undefined,
     };
   } catch (e) {
     const code = e.response?.data?.error?.code;
@@ -590,6 +665,26 @@ async function enviarOrcamentoPdf(args, { patientPhone, patientName }) {
     return { erro: 'Não consegui enviar o PDF agora. Passe os valores por mensagem e diga que a recepção pode enviar o orçamento.' };
   }
 }
+
+/**
+ * Consulta que esta conversa pode alterar: do telefone da conversa, OU achada por nome
+ * (buscar_consulta_por_nome) quando o paciente informa o nome completo exato do cadastro
+ * (consulta marcada com outro telefone).
+ */
+async function consultaDoPaciente(appointmentId, patientPhone, pacienteNome, campos) {
+  const { data: appt, error } = await supabase
+    .from('appointments')
+    .select(`${campos}, patient_phone, patient_name`)
+    .eq('id', appointmentId)
+    .is('deleted_at', null)
+    .maybeSingle();
+  if (error || !appt) return null;
+  if (samePhone(appt.patient_phone, patientPhone)) return appt;
+  const nome = normalizeName(pacienteNome || '');
+  if (nome.split(' ').filter(Boolean).length >= 2 && nome === normalizeName(appt.patient_name || '')) return appt;
+  return null;
+}
+const ERRO_NAO_ACHOU = 'Consulta não encontrada para esse telefone. Se foi marcada com outro número, peça o nome completo do paciente e use buscar_consulta_por_nome.';
 
 export async function executeTool(name, args, { patientPhone, patientName, conversationId, canal }) {
   switch (name) {
@@ -807,7 +902,7 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
         .is('deleted_at', null)
         .order('date');
       if (error) throw error;
-      if (!data || data.length === 0) return { erro: 'Nenhuma consulta futura encontrada para esse telefone (nem com variações do número). Diga isso ao paciente e oriente a ligar para (31) 3222-1000 — ele pode ter marcado com outro número.' };
+      if (!data || data.length === 0) return { encontradas: 0, obs: 'Nenhuma consulta futura com este telefone (nem com variações do número) — pode ter sido marcada com outro número. Peça o NOME COMPLETO do paciente (e a data ou o médico, se ele souber) e chame buscar_consulta_por_nome. Não mande ligar e não transfira por isso.' };
       const consultas = data.map(a => ({ ...a, time: hhmm(a.time), dia_semana: weekday(a.date), patient_name: a.patient_name?.replace(/\s+/g, ' ').trim() }));
       const nomes = [...new Set(consultas.map(a => normalizeName(a.patient_name)))];
       return nomes.length > 1
@@ -816,7 +911,7 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
     }
 
     case 'marcar_consulta': {
-      const { paciente_nome, medico_nome, especialidade, data: dataConsulta, horario, convenio } = args;
+      const { paciente_nome, medico_nome, especialidade, data: dataConsulta, horario, convenio, observacao } = args;
 
       // Trava de segurança: nunca marcar com campo obrigatório vazio — já vimos o
       // modelo tentar marcar com medico_nome/convenio em branco (escolhia um médico
@@ -875,7 +970,7 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
         if (!ins.match) {
           return ins.options?.length
             ? { aviso: `"${convenio}" bate com mais de um convênio cadastrado. Pergunte ao paciente qual é antes de marcar.`, opcoes: ins.options }
-            : { erro: `O convênio "${convenio}" não está cadastrado na clínica. Confirme com o paciente o nome do convênio ou se a consulta será particular antes de marcar.` };
+            : { erro: `O convênio "${convenio}" não está cadastrado na clínica. Diga isso ao paciente e ofereça marcar como PARTICULAR, com observacao "Paciente informou convênio ${convenio} (não cadastrado) — recepção conferir na chegada"; a recepção confere desconto/cobertura no dia. Não transfira para atendente por isso.` };
         }
         insuranceName = ins.match.name;
       }
@@ -920,6 +1015,7 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
           status: 'agendado',
           specialty: spec,
           source: 'whatsapp_ia',
+          ...(observacao?.trim() ? { observations: `[Agente IA] ${observacao.trim().slice(0, 500)}` } : {}),
           created_by: 'Agente IA',
           created_by_name: 'Agente IA (WhatsApp)',
         })
@@ -930,18 +1026,12 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
     }
 
     case 'remarcar_consulta': {
-      const { appointment_id, nova_data, novo_horario } = args;
+      const { appointment_id, nova_data, novo_horario, paciente_nome } = args;
       if (!appointment_id?.trim() || !nova_data?.trim() || !novo_horario?.trim()) {
         return { erro: 'Faltou informação para remarcar (consulta, data ou horário). Use buscar_consultas_paciente para achar o ID certo e confirme a nova data/horário com o paciente antes de tentar de novo.' };
       }
-      const { data: original, error: fetchErr } = await supabase
-        .from('appointments')
-        .select('*')
-        .eq('id', appointment_id)
-        .in('patient_phone', phoneVariants(patientPhone))
-        .is('deleted_at', null)
-        .maybeSingle();
-      if (fetchErr || !original) return { erro: 'Consulta não encontrada para esse telefone.' };
+      const original = await consultaDoPaciente(appointment_id, patientPhone, paciente_nome, '*');
+      if (!original) return { erro: ERRO_NAO_ACHOU };
       if (original.status === STATUS_FALTOU) return { erro: ERRO_FALTOU };
 
       const timeDB = novo_horario.length === 5 ? novo_horario + ':00' : novo_horario;
@@ -994,18 +1084,12 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
     }
 
     case 'cancelar_consulta': {
-      const { appointment_id } = args;
+      const { appointment_id, paciente_nome } = args;
       if (!appointment_id?.trim()) {
         return { erro: 'Faltou identificar qual consulta cancelar. Use buscar_consultas_paciente primeiro.' };
       }
-      const { data: original, error: fetchErr } = await supabase
-        .from('appointments')
-        .select('id, patient_phone, status')
-        .eq('id', appointment_id)
-        .in('patient_phone', phoneVariants(patientPhone))
-        .is('deleted_at', null)
-        .maybeSingle();
-      if (fetchErr || !original) return { erro: 'Consulta não encontrada para esse telefone.' };
+      const original = await consultaDoPaciente(appointment_id, patientPhone, paciente_nome, 'id, status');
+      if (!original) return { erro: ERRO_NAO_ACHOU };
       if (original.status === STATUS_FALTOU) return { erro: ERRO_FALTOU };
 
       const { error } = await supabase
@@ -1020,17 +1104,27 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
       const lista = Array.isArray(args.exames) ? args.exames : [args.exames].filter(Boolean);
       if (!lista.length) return { erro: 'Informe quais exames o paciente quer orçar.' };
       const conv = String(args.convenio || '').trim();
+      // Só laboratório: sempre tabela particular, não precisa perguntar convênio.
+      if (soLaboratorio(lista)) {
+        const orc = orcarExames(lista, { convenio: false });
+        orc.pagamento = 'laboratório: sempre pela tabela particular (não precisa perguntar convênio ou particular)';
+        if (!ehParticular(conv)) orc.laboratorio_convenio = `${AVISO_LAB_CONVENIO} Diga isso ao paciente.`;
+        return orc;
+      }
       const rc = await resolverConvenioExame(conv);
       if (rc.retorno) return rc.retorno;
       const { usaConvenio, convenioNome, aviso } = rc;
       const orc = orcarExames(lista, { convenio: usaConvenio });
       if (!conv) {
-        orc.pagamento = 'não informado — a resposta mostra valor_convenio e valor_particular; pergunte se é convênio ou particular';
+        orc.pagamento = 'não informado — Raio-X/complementares mostram valor_convenio e valor_particular; pergunte se é convênio ou particular (laboratório é sempre particular)';
         delete orc.total;
+        delete orc.formas_pagamento;
+        delete orc.desconto;
       } else if (usaConvenio) {
-        orc.pagamento = `convênio ${convenioNome} (valor de convênio da tabela; levar carteirinha e guia autorizada, se o convênio exigir)`;
+        orc.pagamento = `convênio ${convenioNome} (valor de convênio da tabela para Raio-X/complementares; levar carteirinha e guia autorizada, se o convênio exigir)`;
       }
       if (aviso) orc.aviso = aviso;
+      if (!ehParticular(conv) && orc.itens.some(i => i.tipo === 'Laboratório')) orc.laboratorio_convenio = `${AVISO_LAB_CONVENIO} Diga isso ao paciente.`;
       return orc;
     }
 
@@ -1058,19 +1152,64 @@ export async function executeTool(name, args, { patientPhone, patientName, conve
       return { sucesso: true, consultas_marcadas_para_revisao: apptIds.length };
     }
 
+    case 'alterar_convenio_consulta': {
+      const { appointment_id, convenio, paciente_nome } = args;
+      if (!appointment_id?.trim() || !convenio?.trim()) return { erro: 'Faltou a consulta ou o convênio. Use buscar_consultas_paciente e confirme o convênio com o paciente.' };
+      const appt = await consultaDoPaciente(appointment_id, patientPhone, paciente_nome, 'id, doctor_name, date, time, status, patient_insurance');
+      if (!appt) return { erro: ERRO_NAO_ACHOU };
+      if (['cancelado', 'bloqueado', STATUS_FALTOU, 'atendido'].includes(appt.status)) return { erro: `Essa consulta está com status "${appt.status}" e não pode ter o convênio trocado por aqui.` };
+      let novo = null;
+      if (!/^(PARTICULAR|SEM CONVENIO|NENHUM|NAO TENHO)$/.test(normalizeName(convenio))) {
+        const ins = await resolveInsurance(convenio);
+        if (!ins.match) {
+          return ins.options?.length
+            ? { aviso: `"${convenio}" bate com mais de um convênio cadastrado. Pergunte qual é.`, opcoes: ins.options }
+            : { erro: `O convênio "${convenio}" não está cadastrado. Mantenha como está ou particular, e avise que a recepção confere desconto/cobertura na chegada.` };
+        }
+        novo = ins.match.name;
+      }
+      const { error } = await supabase.from('appointments')
+        .update({ patient_insurance: novo, updated_at: new Date().toISOString() })
+        .eq('id', appt.id);
+      if (error) return { erro: `Não foi possível alterar: ${error.message}` };
+      return { sucesso: true, consulta: { id: appt.id, doctor_name: appt.doctor_name, date: appt.date, time: appt.time }, convenio_anterior: appt.patient_insurance || 'Particular', convenio_novo: novo || 'Particular' };
+    }
+
+    case 'buscar_consulta_por_nome': {
+      const nome = normalizeName(args.nome_completo || '');
+      if (nome.split(' ').filter(Boolean).length < 2) return { erro: 'Peça o nome completo do paciente (nome e sobrenome).' };
+      const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+      let q = supabase.from('appointments')
+        .select('id, patient_name, doctor_name, specialty, date, time, status, patient_insurance')
+        .gte('date', args.data || hoje)
+        .not('status', 'in', '("cancelado","bloqueado","faltou")')
+        .is('deleted_at', null)
+        .ilike('patient_name', `%${(args.nome_completo || '').trim().split(/\s+/)[0]}%`)
+        .order('date').limit(200);
+      if (args.data) q = q.lte('date', args.data);
+      const { data, error } = await q;
+      if (error) throw error;
+      let achadas = (data || []).filter(a => normalizeName(a.patient_name || '') === nome);
+      if (args.medico) {
+        const m = normalizeName(args.medico).replace(/\b(DR|DRA)\b\.?/g, '').trim();
+        const porMedico = achadas.filter(a => normalizeName(a.doctor_name || '').includes(m.split(' ')[0] || ''));
+        if (porMedico.length) achadas = porMedico;
+      }
+      if (!achadas.length) return { encontradas: 0, obs: 'Nenhuma consulta futura com esse nome exato. Confirme a grafia do nome; se não achar, ofereça marcar uma nova consulta.' };
+      return {
+        encontradas: achadas.length,
+        consultas: achadas.slice(0, 5).map(({ patient_name, ...a }) => a), // eslint-disable-line no-unused-vars
+        obs: 'Para remarcar/cancelar/confirmar/alterar convênio destas consultas, passe paciente_nome com o nome completo exato que o paciente informou.',
+      };
+    }
+
     case 'confirmar_consulta': {
-      const { appointment_id } = args;
+      const { appointment_id, paciente_nome } = args;
       if (!appointment_id?.trim()) {
         return { erro: 'Faltou identificar qual consulta confirmar. Use buscar_consultas_paciente primeiro.' };
       }
-      const { data: appt } = await supabase
-        .from('appointments')
-        .select('id, doctor_name, date, time, status')
-        .eq('id', appointment_id)
-        .in('patient_phone', phoneVariants(patientPhone))
-        .is('deleted_at', null)
-        .maybeSingle();
-      if (!appt) return { erro: 'Consulta não encontrada para esse telefone.' };
+      const appt = await consultaDoPaciente(appointment_id, patientPhone, paciente_nome, 'id, doctor_name, date, time, status');
+      if (!appt) return { erro: ERRO_NAO_ACHOU };
       if (appt.status === 'cancelado') return { erro: 'Essa consulta está cancelada, não dá para confirmar.' };
       if (appt.status === STATUS_FALTOU) return { erro: ERRO_FALTOU };
       if (appt.status !== 'confirmado') {

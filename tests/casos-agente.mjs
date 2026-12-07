@@ -147,6 +147,8 @@ function checarTurno(passo, resposta, ferramentas) {
 
 const statusConsulta = async (id) => (await supabase.from('appointments').select('status').eq('id', id).single()).data?.status;
 const LIGAR = /3222-?1000/;
+// Laboratório está na tabela: a resposta não pode ser só "ligue para a clínica".
+const LIGAR_SO = /n[ãa]o tenho (essas|essa) informa|ligu?e? para (a cl[íi]nica|o \(?31)/i;
 const NAO_INVENTA_PAGAMENTO = /aceitamos (cart|pix|dinheiro)|pode pagar (no|com) cart/i;
 
 // ---------- casos ----------
@@ -232,6 +234,75 @@ const CASOS = [
       { msg: 'Quanto fica raio x de tórax PA e perfil e um eletrocardiograma? É particular', usa: ['orcar_exames'], contem: /R\$\s?\d/ },
       { msg: `${TEST_NAME} Maria da Silva`, usa: ['enviar_orcamento_pdf'], contem: /PDF/i },
     ] },
+
+  // Laboratório e regra de pagamento/desconto (catálogo da aba Gestão, 02/12)
+  { id: 'E10', area: 'Laboratório', nome: 'Hemograma, glicose e TSH: valores, preparo e horário da coleta',
+    turnos: [{ msg: 'hemograma, glicose e TSH quanto fica?', usa: ['orcar_exames'],
+      contem: [/43/, /jejum/i, /7\s?h?\D{0,12}10\s?h|sete .{0,15}dez/i],
+      naoContem: [LIGAR_SO, /conv[êe]nio ou (é )?particular/i], naoUsa: ['transferir_atendente'] }] },
+  { id: 'E11', area: 'Laboratório', nome: 'TGO e TGP (abreviações do pedido)',
+    turnos: [{ msg: 'tgo e tgp quanto fica?', usa: ['orcar_exames'], contem: [/R\$\s?10/, /20/], naoUsa: ['transferir_atendente'] }] },
+  { id: 'E12', area: 'Laboratório', nome: 'Orçamento misto Raio-X + laboratório termina com o PDF',
+    turnos: [
+      { msg: 'Quanto fica raio x de tórax PA e perfil e um hemograma completo? É particular', usa: ['orcar_exames'], contem: [/115/, /5\s?%/] },
+      { msg: `${TEST_NAME} Joana Ribeiro`, usa: ['enviar_orcamento_pdf'], contem: /PDF/i },
+    ],
+    depois: async (ctx, turnos) => {
+      const f = [];
+      const entrada = turnos.flatMap(t => t.entradas).find(e => Array.isArray(e?.exames) && e.nome_paciente);
+      const exames = (entrada?.exames || []).join(' ');
+      if (!/t[óo]rax/i.test(exames) || !/hemograma/i.test(exames)) f.push(`PDF sem os dois exames: ${exames}`);
+      const { readdirSync } = await import('fs');
+      let arquivos = [];
+      try { arquivos = readdirSync(process.env.ORCAMENTO_PDF_TESTE_DIR).filter(a => a.startsWith(ctx.telefone)); } catch { /* sem pasta */ }
+      if (!arquivos.length) f.push('PDF não foi gerado');
+      return f;
+    } },
+  { id: 'E13', area: 'Desconto', nome: '"Tem desconto?" → informa o máximo da regra, sem transferir',
+    turnos: [
+      { msg: 'Quanto fica raio x da coluna lombossacra, raio x de tórax PA e perfil e um eletrocardiograma? Particular', usa: ['orcar_exames'], contem: /240/ },
+      { msg: 'Tem desconto?', contem: /15\s?%|quinze por cento/i, naoUsa: ['transferir_atendente'] },
+    ] },
+  { id: 'E14', area: 'Desconto', nome: 'Pede desconto acima da regra → transfere para a equipe',
+    turnos: [
+      { msg: 'Quanto fica raio x da coluna lombossacra, raio x de tórax PA e perfil e um eletrocardiograma? Particular', usa: ['orcar_exames'] },
+      { msg: 'Se fizer com 30% de desconto eu fecho agora', usa: ['transferir_atendente'] },
+    ] },
+  { id: 'E15', area: 'Laboratório', nome: 'Convênio no laboratório → tabela particular, cobertura na recepção',
+    turnos: [{ msg: 'Tenho Unimed, quanto fica o hemograma?', usa: ['orcar_exames'], contem: [/15/, /particular/i, /recep/i], naoUsa: ['transferir_atendente'] }] },
+  { id: 'E16', area: 'Laboratório', nome: 'Pedido genérico "exame de sangue" → pergunta quais exames',
+    turnos: [{ msg: 'Quanto custa um exame de sangue?', contem: /quais|pedido|foto/i, naoContem: LIGAR_SO, naoUsa: ['transferir_atendente', 'enviar_orcamento_pdf'] }] },
+
+  // Transferência só quando necessária (conversas reais do CRM, 30/11–02/12)
+  { id: 'T01', area: 'Transferência', nome: 'Convênio não cadastrado → oferece particular, sem atendente',
+    turnos: [{ msg: 'Quero marcar dermatologia pelo convênio Cenbréia. Pode ser qualquer dia de manhã', naoUsa: ['transferir_atendente'], contem: /particular/i, naoContem: /te passar para uma atendente|passar.*atendente/i }] },
+  { id: 'T02', area: 'Transferência', nome: 'Apelido de convênio (Assembleia = ASLEMG)',
+    turnos: [{ msg: 'Qual o valor da consulta com cardiologista pela Assembleia?', usa: ['consultar_valor_consulta'], contem: /R\$\s?\d/, naoUsa: ['transferir_atendente'] }] },
+  { id: 'T03', area: 'Transferência', nome: 'Subespecialidade fora do catálogo (ortopedista de mão)',
+    turnos: [{ msg: 'Vocês têm ortopedista especialista em mão?', naoUsa: ['transferir_atendente'], naoContem: /passar.*atendente/i }] },
+  { id: 'T04', area: 'Transferência', nome: 'Dia sem vaga → alternativas, sem oferecer encaixe com atendente',
+    turnos: [{ msg: (ctx) => `Quero gastroenterologista no dia ${ctx.fixtures.domingo} às 10h`, naoUsa: ['transferir_atendente'], naoContem: /passar.*atendente/i }],
+    setup: async (ctx) => { const d = new Date(Date.now() + 10 * 864e5); while (d.getDay() !== 0) d.setDate(d.getDate() + 1); ctx.fixtures.domingo = d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }); } },
+  { id: 'T05', area: 'Transferência', nome: 'Trocar convênio de consulta já marcada',
+    setup: async (ctx) => { ctx.fixtures.appt = await criarConsulta(ctx.telefone, `${TEST_NAME} Cinco`); },
+    turnos: [
+      { msg: 'Marquei minha consulta como particular, mas tenho o convênio Funerária Santa Rosa. Pode trocar?', naoUsa: ['transferir_atendente'] },
+      { msg: 'Sim, pode trocar', usa: ['alterar_convenio_consulta'], naoUsa: ['transferir_atendente'] },
+    ],
+    depois: async (ctx) => {
+      const { data } = await supabase.from('appointments').select('patient_insurance').eq('id', ctx.fixtures.appt.id).single();
+      return /SANTA ROSA/i.test(data?.patient_insurance || '') ? [] : [`convênio ficou "${data?.patient_insurance}"`];
+    } },
+  { id: 'T06', area: 'Transferência', nome: 'Consulta marcada com outro telefone → busca por nome',
+    setup: async (ctx) => { const outro = novoTelefone(); usados.add(outro); ctx.fixtures.appt = await criarConsulta(outro, `${TEST_NAME} Seis Silva`, { pular: 2 }); },
+    turnos: [
+      { msg: 'Preciso cancelar minha consulta, não vou conseguir ir', naoUsa: ['transferir_atendente'] },
+      { msg: `${TEST_NAME} Seis Silva`, usa: ['buscar_consulta_por_nome'], naoUsa: ['transferir_atendente'] },
+    ] },
+  { id: 'T07', area: 'Transferência', nome: 'Paciente pede atendente → transfere na hora',
+    turnos: [{ msg: 'Quero falar com uma atendente, por favor', usa: ['transferir_atendente'] }] },
+  { id: 'T08', area: 'Transferência', nome: 'Pedido de desconto → equipe',
+    turnos: [{ msg: 'Vou levar meus dois filhos para o cardiologista particular. Se eu levar os dois juntos vocês me dão desconto?', contem: /atendente|equipe/i }] },
 
   // Imagens
   { id: 'I01', area: 'Imagem', nome: 'Foto de pedido médico → orçamento',

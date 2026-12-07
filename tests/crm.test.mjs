@@ -480,24 +480,23 @@ test('agenda: consulta criada depois do disparo → agendado; atendido → compa
 
 // ── Agente: VIP e agendamento ──────────────────────────────────────────────────────────
 
-test('agente: contato VIP (passar_humano) vai para a equipe na primeira resposta', async () => {
+test('agente: contato VIP (passar_humano) é atendido pela IA, sem transferência automática', async () => {
   ligarCrm();
   const tel = '5531922220001';
   const db = banco({
     crm_contatos: [contato('vip', tel, { passar_humano: true })],
     crm_disparos: [{ id: 'dv', contato_id: 'vip', trilha: 'A1', status: 'entregue', template_nome: 'crm_reativacao_vip', enviado_em: new Date(Date.now() - DIA).toISOString(), profissional_ofertado: 'Dr. Gilson Araújo' }],
   });
-  const modelo = modeloFalso([]);
+  const modelo = modeloFalso([{ content: 'Claro! Na terça tenho 8:00 ou 9:30 com o Dr. Gilson. Qual prefere?' }]);
   agente.setClient(modelo);
   enviados.length = 0;
   await comBanco(supabase, db, () => webhookHandler(webhook(CRM_ID, { from: tel, type: 'text', text: { body: 'Pode ser na terça' } }), res));
   agente.setClient(null);
-  assert.equal(modelo.chamadas.length, 0);
+  assert.equal(modelo.chamadas.length, 1, 'a IA responde o VIP');
   const conv = db.tabelas.ai_conversations[0];
-  assert.equal(conv.atendimento_status, 'aguardando');
-  assert.equal(conv.atendimento_motivo, 'paciente VIP do CRM');
-  assert.equal(db.tabelas.crm_contatos[0].etapa, 'atendente');
-  assert.match(enviados[0].payload.text.body, /atendente/);
+  assert.ok(!conv.atendimento_status, 'não vai para a fila da equipe');
+  assert.notEqual(db.tabelas.crm_contatos[0].etapa, 'atendente');
+  assert.match(enviados[0].payload.text.body, /Dr\. Gilson/);
   assert.match(enviados[0].url, /\/222\/messages$/);
 });
 
